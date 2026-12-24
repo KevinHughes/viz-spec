@@ -108,7 +108,7 @@ Inputs are what people can change while the visualizer plays. Their types follow
 
 Each also has a `name`, which is its name in the code and must be unique. Optional are:
 
-- `label`: what people see. Without it, they see the `name`.
+- `label`: what people see. Without it, they see the `name`. Keep it [short](#labels).
 - `hint`: a tooltip that says more.
 - `group`: a heading to put it under.
 
@@ -135,6 +135,16 @@ A player must fit a new value to its input before the code sees it:
 - It moves a `float` or `point2D` between `min` and `max`, and takes the nearest of the `values` of a `long`.
 - It cuts off [text](#text) that is too long.
 - It ignores a value of the wrong type, and one that isn't among the `choices`. The `default` always counts as one of the `choices`.
+
+#### Labels
+
+The `label` of an input should be as short and concise as possible, ideally no more than one or two words. What needs more words can go in the `hint`.
+
+| Instead of | Use |
+|---|---|
+| Number of stars | Star count |
+| Reaction to music | Reactivity |
+| Heat and dust | Heat / dust |
 
 ### Events
 

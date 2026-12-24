@@ -16,7 +16,7 @@
   "inputs": [
     { "name": "speed", "type": "float", "label": "Speed", "hint": "How fast the shape turns", "default": 1, "min": 0, "max": 4 },
     { "name": "shape", "type": "long", "label": "Shape", "default": 0, "values": [0, 1], "labels": ["Ball", "Box"] },
-    { "name": "mirror", "type": "bool", "label": "Mirror the sky", "default": false },
+    { "name": "mirror", "type": "bool", "label": "Mirror sky", "default": false },
     { "name": "color", "type": "color", "label": "Color", "default": [1, 0.8, 0.3, 1] },
     { "name": "center", "type": "point2D", "label": "Center", "default": [0, 0], "min": [-1, -1], "max": [1, 1] },
     { "name": "burst", "type": "event", "label": "Burst" },
