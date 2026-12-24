@@ -146,6 +146,8 @@ The `label` of an input should be as short and concise as possible, ideally no m
 | Reaction to music | Reactivity |
 | Heat and dust | Heat / dust |
 
+The `label` of an [event](#events) should ideally be a verb, and one word, such as "Bloom", "Glow", "Explode", "Pulse", "Step", "Pause" or "Advance".
+
 ### Events
 
 People set off an `event` with a button. Its `mode` says what the button does:
