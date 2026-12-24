@@ -38,7 +38,7 @@ async function writeFolder(name: string, files: Record<string, string | Uint8Arr
 describe.concurrent('viz', () => {
   it('reads and checks files, and goes on after a bad one', async () => {
     const inputs = await viz('read', join(samples, 'valid/inputs.viz'))
-    expect(inputs).toMatchObject({ code: 0, text: expect.stringMatching(/Inputs 1\.0\.0.*From viz-spec\nCategories: shapes\n.*speed: float, 1, from 0 to 4.*Dusk \(default\)/s) })
+    expect(inputs).toMatchObject({ code: 0, text: expect.stringMatching(/Inputs 1\.0\.0.*Manufacturer: viz-spec\nCategories: shapes\n.*speed: float, 1, from 0 to 4.*Dusk \(default\)/s) })
     const checked = await viz('check', join(samples, 'invalid/no-title.viz'), join(samples, 'valid/shared.viz'))
     expect(checked).toMatchObject({ code: 1, text: expect.stringMatching(/^FAIL {2}no-title\.viz.*title must be.*\nok {4}shared\.viz\n$/s) })
   })

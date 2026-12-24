@@ -53,7 +53,7 @@ export function validateManifest(value: unknown): ValidationResult {
   check(value.presetThumbnails === undefined || isPackagePath(value.presetThumbnails), `presetThumbnails ${PATH_RULE}`)
   check(isTextList(value.authors), 'authors must be a list of names')
   check(value.description === undefined || typeof value.description === 'string', 'description must be text')
-  check(value.vendors === undefined || isTextList(value.vendors), 'vendors must be a list of names')
+  check(value.manufacturer === undefined || isText(value.manufacturer), 'manufacturer must be non-empty text')
   check(value.categories === undefined || isTextList(value.categories), 'categories must be a list of text')
   check(value.tags === undefined || isTextList(value.tags), 'tags must be a list of text')
 

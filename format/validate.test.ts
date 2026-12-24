@@ -49,7 +49,7 @@ describe('validateManifest', () => {
         ...minimal(),
         description: 'All of it',
         source: { project: 'Example', file: 'a.txt', url: 'https://example.com' },
-        vendors: ['Example'],
+        manufacturer: 'Example',
         categories: ['tunnel', 'something new'],
         tags: ['test'],
         presetThumbnails: 'presets.webp',

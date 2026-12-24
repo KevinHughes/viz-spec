@@ -20,7 +20,7 @@ Most commands take `.viz` files, and also folders with the source of a visualize
 
     node tools/viz.ts read samples/valid/inputs.viz
 
-Shows the title, authors, license, vendors, categories, inputs, presets and files. With `--json`, it prints the whole manifest instead.
+Shows the title, authors, license, manufacturer, categories, inputs, presets and files. With `--json`, it prints the whole manifest instead.
 
 ## Check
 

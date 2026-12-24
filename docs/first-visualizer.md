@@ -26,7 +26,7 @@ If you copied it, delete `thumbnail.webp`, as you will draw your own.
   "title": "Rings",
   "description": "Soft rings that drift outward and swell with the bass.",
   "authors": ["The authors of viz-spec"],
-  "vendors": ["viz-spec"],
+  "manufacturer": "viz-spec",
   "license": "MIT",
   "categories": ["patterns"],
   "tags": ["example"],
@@ -46,7 +46,7 @@ If you copied it, delete `thumbnail.webp`, as you will draw your own.
 ```
 
 - `id` must be unique and should never change, as people's settings and presets belong to it. Change it to one of your own, such as `yourname.my-rings`. Put your own name in `authors`, and choose a `title`.
-- `vendors` is for a company or product that it comes from. Leave it out if there is none. [`categories`](../SPEC.md#categories) says what kind of visualizer it is.
+- `manufacturer` is for a company or product that it comes from. Leave it out if there is none. [`categories`](../SPEC.md#categories) says what kind of visualizer it is.
 - `entry` is `main.js`, although you write `main.ts`. The packer turns one into the other.
 - `inputs` are what people can change while it plays. A player makes a control for each: a color field, a slider and a few buttons here.
 - `presets` are ready-made settings. What a preset leaves out has its default.

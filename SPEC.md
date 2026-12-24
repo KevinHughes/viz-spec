@@ -46,7 +46,7 @@ The media type is not registered. Use `application/zip`, or `application/octet-s
   "version": "1.0.0",
   "title": "Tunnel",
   "authors": ["Ada Example"],
-  "vendors": ["Old Demos"],
+  "manufacturer": "Old Demos",
   "license": "MIT",
   "source": { "project": "Old Demos", "file": "tunnel.c", "url": "https://example.com/old-demos" },
   "categories": ["tunnel", "fractals"],
@@ -76,14 +76,14 @@ The media type is not registered. Use `application/zip`, or `application/octet-s
 | `defaultPreset` | Optional | The name of the preset that it starts with. Without it, it starts with the defaults of the inputs. |
 | `description` | Optional | One or two sentences |
 | `source` | Optional | What it is based on: `project`, which is required here, and optional `file` and `url` |
-| `vendors` | Optional | A list of the companies, products or groups that it comes from, such as `Morphyre`. The people who made it are in `authors`. |
+| `manufacturer` | Optional | The company, product or group that it comes from, such as `Morphyre`. The people who made it are in `authors`. |
 | `categories` | Optional | A list of the [kinds of visualizer](#categories) that it is, such as `tunnel`. The main one is first. |
 | `tags` | Optional | A list of any other words that describe it |
 | `presetThumbnails` | Optional | The path of the [pictures of the presets](#pictures-of-the-presets) |
 | `requires` | Optional | `features` is a list of [WebGPU features](https://www.w3.org/TR/webgpu/#feature-index), such as `"float32-filterable"`, that it can't run without |
 | `shared` | Optional | Every [shared file](#shared-files) that it uses |
 
-`version`, `title`, `license`, and each name in a list must not be empty.
+`version`, `title`, `license`, `manufacturer`, and each name in a list must not be empty.
 
 A player must refuse a file with a manifest that breaks these rules, and should list what is wrong. It must ignore fields that it doesn't know.
 
@@ -159,7 +159,7 @@ Categories are for menus and filters, so a visualizer should have only a few: us
 
 Other names are allowed. Write them in lowercase, as people would read them.
 
-A player must accept any name. It should ignore upper and lower case when it compares categories or vendors.
+A player must accept any name. It should ignore upper and lower case when it compares categories or manufacturers.
 
 ### Presets
 

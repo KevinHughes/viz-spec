@@ -20,8 +20,8 @@ export interface Preset { name: string; values: Params; tags?: string[] }
 export interface Manifest {
   format: number; id: string; version: string; title: string
   description?: string; authors: string[]; license: string
-  /** The companies, products or groups that it comes from. */
-  vendors?: string[]
+  /** The company, product or group that it comes from. */
+  manufacturer?: string
   /** The main one is first. CATEGORIES in validate.ts has the usual names, but any is allowed. */
   categories?: string[]
   source?: { project: string; file?: string; url?: string }

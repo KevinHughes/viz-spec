@@ -32,7 +32,7 @@
   {
     "file": "valid/categories.viz",
     "valid": true,
-    "why": "Vendors and categories, one of them with a name of its own."
+    "why": "A manufacturer and categories, one of them with a name of its own."
   },
   {
     "file": "valid/other-names.viz",
@@ -68,6 +68,12 @@
     "valid": false,
     "why": "A required field is missing.",
     "error": "title must be"
+  },
+  {
+    "file": "invalid/manufacturer-in-list.viz",
+    "valid": false,
+    "why": "There is only one manufacturer, so it is not in a list.",
+    "error": "manufacturer must be"
   },
   {
     "file": "invalid/category-without-list.viz",

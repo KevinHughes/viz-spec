@@ -21,7 +21,7 @@ export interface Report {
 
 const THUMBNAIL = { width: 480, height: 270 }
 const KNOWN_FIELDS = new Set([
-  'format', 'id', 'version', 'title', 'description', 'authors', 'vendors', 'license', 'source', 'categories', 'tags', 'entry', 'thumbnail',
+  'format', 'id', 'version', 'title', 'description', 'authors', 'manufacturer', 'license', 'source', 'categories', 'tags', 'entry', 'thumbnail',
   'presetThumbnails', 'requires', 'inputs', 'presets', 'defaultPreset', 'shared', '$schema',
 ])
 
