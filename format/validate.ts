@@ -119,6 +119,8 @@ function checkInputs(value: unknown, errors: string[]): Map<string, Input | null
 /** The images that people add belong to their app, so a manifest can't name one. */
 const isImage = (value: unknown) => value === NO_IMAGE || isPackagePath(value)
 
+const EVENT_MODES: unknown[] = ['trigger', 'hold', 'toggle']
+
 /** Checks the fields that depend on the input's type. */
 function inputProblems(input: Fields): string[] {
   const problems: string[] = []
@@ -169,6 +171,7 @@ function inputProblems(input: Fields): string[] {
       return problems
     }
     case 'event':
+      check(input.mode === undefined || EVENT_MODES.includes(input.mode), `mode must be ${EVENT_MODES.map((mode) => `"${mode}"`).join(' or ')}`)
       return problems
     case 'image':
       check(isImage(input.default), `default ${PATH_RULE}`)

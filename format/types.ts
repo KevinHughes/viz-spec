@@ -10,7 +10,8 @@ export type Input = InputBase & (
   | { type: 'bool'; default: boolean }
   | { type: 'color'; default: [number, number, number, number] }
   | { type: 'point2D'; default: [number, number]; min?: [number, number]; max?: [number, number] }
-  | { type: 'event' }
+  /** Without a `mode`, it is a trigger. */
+  | { type: 'event'; mode?: 'trigger' | 'hold' | 'toggle' }
   | { type: 'image'; default: string; choices?: string[] }
   /** With `choices`, people pick one of them. Without, they type what they like. */
   | { type: 'text'; default: string; choices?: string[] })

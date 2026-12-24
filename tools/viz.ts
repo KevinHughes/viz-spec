@@ -126,7 +126,7 @@ function describeInput(input: Input): string {
   switch (input.type) {
     case 'float': return `${start}, ${input.default}, from ${input.min} to ${input.max}`
     case 'long': return `${start}, ${input.default}, one of ${input.values.map((value, i) => `${value} (${input.labels[i]})`).join(', ')}`
-    case 'event': return start
+    case 'event': return `${start}, ${input.mode ?? 'trigger'}`
     case 'image':
     case 'text': return `${start}, ${JSON.stringify(input.default)}${input.choices ? `, or one of ${input.choices.map((choice) => JSON.stringify(choice)).join(', ')}` : ''}`
     default: return `${start}, ${JSON.stringify(input.default)}`

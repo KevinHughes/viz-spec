@@ -28,6 +28,9 @@ const allInputs = [
   { name: 'tint', type: 'color', default: [1, 0.5, 0, 1] },
   { name: 'center', type: 'point2D', default: [0, 0], min: [-1, -1], max: [1, 1] },
   { name: 'flash', type: 'event' },
+  { name: 'kick', type: 'event', mode: 'trigger' },
+  { name: 'glow', type: 'event', mode: 'hold' },
+  { name: 'storm', type: 'event', mode: 'toggle' },
   { name: 'words', type: 'text', default: '' },
   { name: 'font', type: 'text', default: 'Arial', choices: ['Futura'] },
 ]
@@ -120,6 +123,7 @@ describe('validateManifest', () => {
     ['a color with three parts', [{ name: 'c', type: 'color', default: [0, 0, 0] }], /default/],
     ['a text that is a number', [{ name: 't', type: 'text', default: 1 }], /default/],
     ['a text with no choices', [{ name: 't', type: 'text', default: 'a', choices: [] }], /choices/],
+    ['an unknown mode of an event', [{ name: 'x', type: 'event', mode: 'piano' }], /mode must be "trigger" or "hold" or "toggle"/],
     ['an unknown type', [{ name: 'x', type: 'audio' }], /type/],
     ['a missing name', [{ type: 'event' }], /name/],
     ['a non-object', [null], /inputs\[0\]/],

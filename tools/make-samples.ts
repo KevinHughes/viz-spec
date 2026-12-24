@@ -72,6 +72,7 @@ export async function makeSamples(): Promise<Map<string, Uint8Array>> {
   add('shared', apart.bytes, 'The same, but its sky is in the Shared folder beside it.')
   for (const [path, bytes] of apart.shared) files.set(`valid/${path}`, bytes)
   add('unknown-fields', simple({ mood: 'calm', inputs: [{ ...SPEED, unit: 'turns' }] }), 'Fields that the format does not know are ignored.')
+  add('event-modes', simple({ inputs: [{ name: 'flash', type: 'event' }, ...['trigger', 'hold', 'toggle'].map((mode) => ({ name: mode, type: 'event', mode }))] }), 'Events without a mode, and with each of them.')
   add('categories', simple({ manufacturer: 'Sample Company', categories: ['patterns', 'slow colors'] }), 'A manufacturer and categories, one of them with a name of its own.')
   add('other-names', simple({ entry: 'code/start.js', thumbnail: 'pictures/small.webp' }, { 'main.js': undefined, 'thumbnail.webp': undefined, 'code/start.js': strToU8(CODE), 'pictures/small.webp': thumbnail }), 'Only manifest.json has a fixed name.')
 
@@ -87,6 +88,7 @@ export async function makeSamples(): Promise<Map<string, Uint8Array>> {
   add('no-thumbnail', simple({}, { 'thumbnail.webp': undefined }), 'The file that `thumbnail` names is missing.', 'no file named thumbnail.webp')
   add('path-outside', simple({ entry: '../main.js' }), 'A path leaves the package.', 'entry must be a relative path')
   add('unknown-input-type', withInput({ name: 'tune', type: 'melody', default: 0 }), 'A type of input that does not exist.', 'unknown type "melody"')
+  add('unknown-event-mode', withInput({ name: 'glow', type: 'event', mode: 'piano' }), 'A mode of an event that does not exist.', 'mode must be')
   add('same-input-twice', simple({ inputs: [SPEED, SPEED] }), 'Two inputs have the same name.', 'duplicate name')
   add('default-too-high', withInput({ ...SPEED, default: 5 }), 'A default is above `max`.', 'default must be within')
   add('own-image', withInput({ name: 'sky', type: 'image', default: `/own-image/${'0'.repeat(64)}` }), 'A manifest cannot name an image that a person added.', 'default must be a relative path')

@@ -203,7 +203,19 @@ function control(manifest: Manifest, input: Input, value: ParamValue): HTMLEleme
     }
     case 'event': {
       const button = Object.assign(document.createElement('button'), { textContent: input.label ?? input.name, title: input.hint ?? '' })
-      button.addEventListener('click', () => set(true))
+      const { mode = 'trigger' } = input
+      if (mode === 'hold') holdWith(button, set)
+      else if (mode === 'trigger') button.addEventListener('click', () => set(true))
+      else {
+        let isOn = value === true
+        const show = () => button.setAttribute('aria-pressed', String(isOn))
+        show()
+        button.addEventListener('click', () => {
+          isOn = !isOn
+          show()
+          set(isOn)
+        })
+      }
       const buttons = document.createElement('div')
       buttons.className = 'buttons'
       buttons.append(button)
@@ -233,6 +245,43 @@ function control(manifest: Manifest, input: Input, value: ParamValue): HTMLEleme
       }
   }
   return row
+}
+
+/** Calls `set` with true once the button is pressed, with the mouse or the keyboard, and with false once it is let go. */
+function holdWith(button: HTMLButtonElement, set: (isOn: boolean) => void) {
+  let isOn = false
+  const change = (value: boolean) => {
+    if (isOn === value) return
+    isOn = value
+    button.classList.toggle('held', isOn)
+    set(isOn)
+  }
+  button.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return
+    // So that this hears of the end wherever the pointer is by then.
+    button.setPointerCapture(event.pointerId)
+    change(true)
+  })
+  button.addEventListener('lostpointercapture', () => change(false))
+  const isPress = ({ key }: KeyboardEvent) => key === ' ' || key === 'Enter'
+  button.addEventListener('keydown', (event) => {
+    if (!isPress(event)) return
+    event.preventDefault()
+    change(true)
+  })
+  button.addEventListener('keyup', (event) => {
+    if (!isPress(event)) return
+    event.preventDefault()
+    change(false)
+  })
+  // Not every browser focuses a button that is clicked, so the button itself may not hear of this.
+  for (const target of [button, window]) target.addEventListener('blur', () => change(false))
+  // Only assistive software clicks without any of these.
+  button.addEventListener('click', ({ detail }) => {
+    if (detail > 0) return
+    change(true)
+    change(false)
+  })
 }
 
 /** The `choices`, or without those every image that some input uses. */

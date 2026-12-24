@@ -6,7 +6,7 @@ import { openPackage } from '../format/package.ts'
 import type { VizPackage } from '../format/package.ts'
 import { chosenParams, coerce } from '../format/params.ts'
 import { canonicalPath, sharedPath } from '../format/paths.ts'
-import type { Manifest, Params, ParamValue, Signals, VizInstance, VizModule } from '../format/types.ts'
+import type { Input, Manifest, Params, ParamValue, Signals, VizInstance, VizModule } from '../format/types.ts'
 import { createContext } from './context.ts'
 import type { TrackedContext } from './context.ts'
 import { cleanSignals, createSignals } from './signals.ts'
@@ -68,6 +68,10 @@ interface Visualizer {
   tracked: TrackedContext
   preset?: string
   params: Params
+  /** The events that were turned on since the last frame. */
+  fresh: Set<string>
+  /** Those with the mode `hold` that were let go before a frame had them. */
+  released: Set<string>
   instance?: VizInstance
   signals: ReturnType<typeof createSignals>
   width: number
@@ -130,6 +134,8 @@ export function createEngine(options: EngineOptions): Engine {
       tracked: createContext({ device, format, read, params, seed, onError: (error) => fail(visualizer, error) }),
       preset,
       params,
+      fresh: new Set(),
+      released: new Set(),
       signals: createSignals(),
       width: 0,
       height: 0,
@@ -192,7 +198,12 @@ export function createEngine(options: EngineOptions): Engine {
       device.queue.submit([encoder.finish()])
     })
     visualizer.frame++
-    for (const input of manifest.inputs) if (input.type === 'event') params[input.name] = false
+    for (const input of manifest.inputs) if (input.type === 'event' && (input.mode ?? 'trigger') === 'trigger') params[input.name] = false
+    visualizer.fresh.clear()
+    if (visualizer.released.size === 0) return
+    const released = Object.fromEntries([...visualizer.released].map((name) => [name, false]))
+    visualizer.released.clear()
+    changeParams(released)
   }
 
   function renderFrame() {
@@ -245,7 +256,17 @@ export function createEngine(options: EngineOptions): Engine {
   function setParam(name: string, value: unknown) {
     const input = active?.manifest.inputs.find((candidate) => candidate.name === name)
     const fitted = input && coerce(input, value)
-    if (fitted !== undefined) changeParams({ [name]: fitted })
+    if (fitted === undefined) return
+    if (input!.type === 'event' && holdBack(active!, input!, fitted === true)) return
+    changeParams({ [name]: fitted })
+  }
+
+  /** Returns whether an event has to stay on for now: however short a press is, one frame has it. */
+  function holdBack({ fresh, released }: Visualizer, { name, mode }: Extract<Input, { type: 'event' }>, isOn: boolean): boolean {
+    released.delete(name)
+    if (isOn) fresh.add(name)
+    else if (mode === 'hold' && fresh.has(name)) released.add(name)
+    return released.has(name)
   }
 
   function applyPreset(preset?: string, params?: Params) {

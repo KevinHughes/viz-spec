@@ -3,7 +3,7 @@
 A `.viz` file is one visualizer: a program that draws to the screen with WebGPU and moves to music, with its settings and images. This is the specification of version 1 of the format. If you have never written one, [start here](docs/first-visualizer.md).
 
 - [The file](#the-file)
-- [Manifest](#manifest): [inputs](#inputs), [presets](#presets), [images](#images), [text](#text)
+- [Manifest](#manifest): [inputs](#inputs), [events](#events), [presets](#presets), [images](#images), [text](#text)
 - [Code](#code): [what it gets](#what-the-code-gets), [frames](#frames), [signals](#signals), [errors](#errors), [flashes](#flashes)
 - [Shared files](#shared-files)
 - [Limits](#limits)
@@ -102,7 +102,7 @@ Inputs are what people can change while the visualizer plays. Their types follow
 | `bool` | `true` or `false` | `default` |
 | `color` | `[red, green, blue, alpha]`, normally from 0 to 1 | `default` |
 | `point2D` | `[x, y]` | `default`, optional `min` and `max`, which are also two numbers |
-| `event` | `true` for one frame, otherwise `false` | None |
+| `event` | `true` or `false`. See [Events](#events) | Optional `mode` |
 | `image` | Path of an image. See [Images](#images) | `default`, optional `choices` |
 | `text` | Text. See [Text](#text) | `default`, optional `choices` |
 
@@ -114,7 +114,7 @@ Each also has a `name`, which is its name in the code and must be unique. Option
 
 All fields in the table are required unless they are called optional. A default must fit its input: it is between `min` and `max`, or one of the `values`. `min` must not be above `max`. `values` and `labels` of a `long` have the same length, which is at least 1, and no label is empty.
 
-Here is one of each:
+Here is one of each, and an event with a `mode`:
 
 ```json
 [
@@ -124,6 +124,7 @@ Here is one of each:
   { "name": "color", "type": "color", "label": "Color", "default": [1, 0.5, 0, 1] },
   { "name": "center", "type": "point2D", "label": "Center", "default": [0, 0], "min": [-1, -1], "max": [1, 1] },
   { "name": "burst", "type": "event", "label": "Burst" },
+  { "name": "glow", "type": "event", "mode": "hold", "label": "Glow" },
   { "name": "sky", "type": "image", "label": "Sky", "default": "assets/blue.webp", "choices": ["assets/red.webp"] },
   { "name": "words", "type": "text", "label": "Words", "default": "Hello" }
 ]
@@ -134,6 +135,24 @@ A player must fit a new value to its input before the code sees it:
 - It moves a `float` or `point2D` between `min` and `max`, and takes the nearest of the `values` of a `long`.
 - It cuts off [text](#text) that is too long.
 - It ignores a value of the wrong type, and one that isn't among the `choices`. The `default` always counts as one of the `choices`.
+
+### Events
+
+People set off an `event` with a button. Its `mode` says what the button does:
+
+| `mode` | |
+|---|---|
+| `trigger` | Each press makes it `true` for one frame. This is what an event without a `mode` does. |
+| `hold` | It is `true` for as long as the button is held down, like the key of a piano |
+| `toggle` | Each press turns it on or off, and it stays so |
+
+An event is `false` when the visualizer starts, except that a player may turn one on again that was on before it started the same visualizer anew.
+
+However short a press is, the code must see it: a player must draw at least one frame with the `true` of a `trigger` or a `hold`.
+
+Use a `bool` instead of a `toggle` for what belongs to the look of a visualizer, as [presets](#presets) can set only that.
+
+`mode` is newer than the rest of format 1. A player that doesn't know it takes every event for a `trigger`, so a visualizer should also make sense with that.
 
 ### Categories
 
@@ -171,7 +190,7 @@ A preset has a `name`, which must be unique and not empty, and `values` for some
 
 Each value must belong to an input that exists, and fit its type. Numbers are fitted as [above](#inputs): between `min` and `max`, or to the nearest of the `values`.
 
-A preset says nothing about events. A player ignores a value for one, and an event that is waiting for the next frame stays.
+A preset says nothing about [events](#events). A player ignores a value for one, and an event that is on, or waiting for the next frame, stays.
 
 #### Pictures of the presets
 
@@ -234,7 +253,7 @@ Only `frame` is required. The code runs in a [worker](https://developer.mozilla.
 
 `create` runs each time the visualizer starts. A player may keep the module in memory, so the code around `create` may not run again. So keep what changes inside `create`, and not at the top level of the module.
 
-`paramChanged` is called once for each input whose value has changed, after `ctx.params` has all of the new values. So with a preset, it never sees half of it. It isn't called when an event returns to `false`.
+`paramChanged` is called once for each input whose value has changed, after `ctx.params` has all of the new values. So with a preset, it never sees half of it. It isn't called when a `trigger` returns to `false` after its frame, but it is when a `hold` or a `toggle` does.
 
 ### What the code gets
 

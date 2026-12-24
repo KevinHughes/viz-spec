@@ -17,12 +17,12 @@ const hasBrowser = process.env.VIZ_BROWSER !== undefined || (await launch().then
 
 const thumbnail = await readFile(join(project, 'examples/rings/thumbnail.webp'))
 /** `create` runs first, and `frame` in each frame, after a changing color is drawn. */
-function make(title: string, { create = '', frame = '' }): () => Promise<Subject> {
+function make(title: string, { create = '', frame = '', inputs = [] as object[] }): () => Promise<Subject> {
   const code = `export default { async create(ctx) { ${create}
     return { frame(f) {
       const clearValue = [0, 0.5 + 0.3 * Math.sin(f.time), 0, 1]
       f.encoder.beginRenderPass({ colorAttachments: [{ view: f.output, loadOp: 'clear', storeOp: 'store', clearValue }] }).end(); ${frame} } } } }`
-  const manifest = { format: 1, id: 'a.b', version: '1', title, authors: [], license: 'MIT', entry: 'main.js', thumbnail: 't.webp', inputs: [], presets: [] }
+  const manifest = { format: 1, id: 'a.b', version: '1', title, authors: [], license: 'MIT', entry: 'main.js', thumbnail: 't.webp', inputs, presets: [] }
   const bytes = zipSync({ 'manifest.json': strToU8(JSON.stringify(manifest)), 'main.js': strToU8(code), 't.webp': thumbnail })
   return async () => ({ name: title, bytes, shared: { read: async () => undefined } })
 }
@@ -33,6 +33,11 @@ const SUBJECTS = {
   slow: make('slow', { create: 'await new Promise((resolve) => setTimeout(resolve, 1500))' }),
   fails: make('fails', { create: 'throw new Error("no luck")' }),
   loses: make('loses', { create: 'setTimeout(() => ctx.device.destroy(), 1000)' }),
+  // Red while an event is on, and green otherwise.
+  events: make('events', {
+    inputs: ['hold', 'toggle'].map((mode) => ({ name: mode, type: 'event', mode })),
+    frame: `if (ctx.params.hold || ctx.params.toggle) f.encoder.beginRenderPass({ colorAttachments: [{ view: f.output, loadOp: 'clear', storeOp: 'store', clearValue: [1, 0, 0, 1] }] }).end()`,
+  }),
   // Tries to get what it shouldn't have, and says what it got.
   curious: make('curious', {
     create: `const found = []
@@ -109,6 +114,38 @@ describe.skipIf(!hasBrowser)('the player', () => {
     await expect.poll(() => message().textContent()).toContain("isn't an image that can be read")
     // The one from before stays.
     expect(await page.locator('#inputs select').last().inputValue()).toMatch(/^\/own-image\//)
+  })
+
+  it('holds an event down, and turns one on and off', async () => {
+    await choose('events')
+    await expect.poll(title).toBe('events')
+    const { default: sharp } = await import('sharp')
+    const isRed = async () => {
+      const { channels } = await sharp(await page.locator('#stage').screenshot({ type: 'png' })).stats()
+      return channels[0].mean > channels[1].mean
+    }
+    const hold = page.getByRole('button', { name: 'hold' })
+    const toggle = page.getByRole('button', { name: 'toggle' })
+    await hold.hover()
+    await page.mouse.down()
+    await expect.poll(isRed).toBe(true)
+    // It stays so when the pointer leaves the button.
+    await page.mouse.move(5, 5)
+    expect(await isRed()).toBe(true)
+    await page.mouse.up()
+    await expect.poll(isRed).toBe(false)
+    await hold.focus()
+    await page.keyboard.down('Space')
+    await expect.poll(isRed).toBe(true)
+    await page.keyboard.up('Space')
+    await expect.poll(isRed).toBe(false)
+    await toggle.click()
+    await expect.poll(isRed).toBe(true)
+    expect(await toggle.getAttribute('aria-pressed')).toBe('true')
+    await toggle.click()
+    await expect.poll(isRed).toBe(false)
+    await choose('inputs')
+    await expect.poll(title).toBe('Inputs')
   })
 
   it('plays a sound file', async () => {

@@ -30,6 +30,11 @@
     "why": "Fields that the format does not know are ignored."
   },
   {
+    "file": "valid/event-modes.viz",
+    "valid": true,
+    "why": "Events without a mode, and with each of them."
+  },
+  {
     "file": "valid/categories.viz",
     "valid": true,
     "why": "A manufacturer and categories, one of them with a name of its own."
@@ -110,6 +115,12 @@
     "valid": false,
     "why": "A type of input that does not exist.",
     "error": "unknown type \"melody\""
+  },
+  {
+    "file": "invalid/unknown-event-mode.viz",
+    "valid": false,
+    "why": "A mode of an event that does not exist.",
+    "error": "mode must be"
   },
   {
     "file": "invalid/same-input-twice.viz",
