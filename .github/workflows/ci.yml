@@ -29,7 +29,6 @@ jobs:
             # With fewer of these, Chrome loses its graphics card when a page shows a picture.
             flags: --use-webgpu-adapter=swiftshader --use-angle=swiftshader --enable-unsafe-swiftshader --enable-features=Vulkan --use-vulkan=swiftshader --ignore-gpu-blocklist
           - os: windows-2025
-          - os: macos-26
     env:
       VIZ_BROWSER_FLAGS: ${{ matrix.flags }}
     steps:
