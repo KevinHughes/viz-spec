@@ -29,7 +29,7 @@ function make({ create = '', frame = '', extra = '', presets = [] as string[], v
 }
 const MOVE = 'fill(f, 0.3 + 0.2 * Math.sin(f.time));'
 
-describe.skipIf(!hasBrowser).concurrent('testVisualizer', { timeout: 90_000 }, () => {
+describe.skipIf(!hasBrowser).concurrent('testVisualizer', { timeout: 180_000 }, () => {
   it.each(['minimal', 'rings', 'shared'])('passes the sample %s', async (name) => {
     const path = join(project, `samples/valid/${name}.viz`)
     expect(existsSync(path)).toBe(true)

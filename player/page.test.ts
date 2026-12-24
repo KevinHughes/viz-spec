@@ -32,6 +32,7 @@ const SUBJECTS = {
   hangs: make('hangs', { frame: 'while (f.frame > 5);' }),
   slow: make('slow', { create: 'await new Promise((resolve) => setTimeout(resolve, 1500))' }),
   fails: make('fails', { create: 'throw new Error("no luck")' }),
+  loses: make('loses', { create: 'setTimeout(() => ctx.device.destroy(), 1000)' }),
   // Tries to get what it shouldn't have, and says what it got.
   curious: make('curious', {
     create: `const found = []
@@ -63,7 +64,7 @@ function tone(): Buffer {
   return file
 }
 
-describe.skipIf(!hasBrowser)('the player', { timeout: 40_000 }, () => {
+describe.skipIf(!hasBrowser)('the player', () => {
   let browser: Browser
   let server: Server
   let page: Page
@@ -74,7 +75,7 @@ describe.skipIf(!hasBrowser)('the player', { timeout: 40_000 }, () => {
     page = await browser.newPage()
     await page.goto(server.url)
     await page.getByText('Speed').waitFor()
-  }, 40_000)
+  })
   afterAll(async () => {
     await browser?.close()
     await server?.close()
@@ -144,13 +145,22 @@ describe.skipIf(!hasBrowser)('the player', { timeout: 40_000 }, () => {
     expect(await title()).toBe('Inputs')
     expect(await message().isHidden()).toBe(true)
     await choose('slow')
-    await expect.poll(title, { timeout: 5000 }).toBe('slow')
+    await expect.poll(title).toBe('slow')
     expect(await page.locator('#inputs > *').count()).toBe(0)
   })
 
   it('keeps a visualizer off the network and away from the others', async () => {
     await choose('curious')
-    await expect.poll(title, { timeout: 5000 }).toBe('curious')
+    await expect.poll(title).toBe('curious')
+    expect(await message().isHidden()).toBe(true)
+  })
+
+  it('says when the graphics card is gone', async () => {
+    await choose('loses')
+    await page.waitForTimeout(2500)
+    expect(await message().textContent()).toBe('loses: It lost the graphics card')
+    await choose('inputs')
+    await expect.poll(title).toBe('Inputs')
     expect(await message().isHidden()).toBe(true)
   })
 

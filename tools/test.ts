@@ -2,11 +2,12 @@
 // what it used, and doesn't flash.
 import { NO_IMAGE } from '../format/image-values.ts'
 import type { Manifest, Params } from '../format/types.ts'
-import { inChrome, inParts, messageOf } from './chrome.ts'
+import { inChrome, inParts } from './chrome.ts'
 import type { Opened } from './chrome.ts'
 import { isTooMuch } from './flash-meter.ts'
 import type { Flashes, FlashReport } from './flash-meter.ts'
 import { findGrowth } from './leaks.ts'
+import { messageOf } from './message.ts'
 import { meanDifference, meanLuminance } from './measure.ts'
 import type { Playable } from './subject.ts'
 

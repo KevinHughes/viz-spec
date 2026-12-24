@@ -46,7 +46,11 @@ function readFile(path: string): Promise<Uint8Array | undefined> {
 
 async function play({ canvas, width, height, bytes, preset }: Play) {
   const device = await requestDevice()
-  void device.lost.then(() => post({ type: 'stopped', message: 'It lost the graphics card' }))
+  void device.lost.then(() => {
+    // Everything fails from now on, which says less than this does.
+    engine = undefined
+    post({ type: 'stopped', message: 'It lost the graphics card' })
+  })
   const context = canvas.getContext('webgpu')
   if (!context) throw new Error("The canvas doesn't support WebGPU")
   const format = navigator.gpu.getPreferredCanvasFormat()
@@ -66,14 +70,14 @@ async function play({ canvas, width, height, bytes, preset }: Play) {
     readOutside: readFile,
     now: () => time / 1000,
     hear: () => heard,
-    onStopped: (message) => post({ type: 'stopped', message }),
-    onProblem: (message) => post({ type: 'problem', message }),
+    onStopped: (message) => engine && post({ type: 'stopped', message }),
+    onProblem: (message) => engine && post({ type: 'problem', message }),
   })
   engine.resize(width, height)
   await engine.play(bytes, { seed: Math.floor(Math.random() * 2 ** 32), preset })
   const draw = (now: number) => {
     time = now
-    engine!.renderFrame()
+    engine?.renderFrame()
     requestAnimationFrame(draw)
   }
   requestAnimationFrame(draw)

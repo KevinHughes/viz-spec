@@ -2,6 +2,7 @@
 import { chromium } from 'playwright-core'
 import type { Worker } from 'playwright-core'
 import type {} from './harness/worker.ts'
+import { messageOf } from './message.ts'
 import { startServer } from './server.ts'
 import type { Subject } from './subject.ts'
 
@@ -76,16 +77,6 @@ async function openBrowser<T>(url: string, { width, height }: Size, work: (opene
     clearTimeout(timer)
     await browser.close()
   }
-}
-
-/** One line, without what Playwright adds around an error from the browser. */
-export function messageOf(error: unknown): string {
-  const message = error instanceof Error ? error.message : String(error)
-  return message
-    .replace(/^\w+\.evaluate: (Error: )?/, '')
-    .replace(/\n {4}at .*/gs, '')
-    .replace(/\s*\n\s*/g, ' ')
-    .trim()
 }
 
 /** Splits a list over as many browsers as it takes. Each gets at least one item. */
