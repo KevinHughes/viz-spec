@@ -146,7 +146,7 @@ The `label` of an input should be as short and concise as possible, ideally no m
 | Reaction to music | Reactivity |
 | Heat and dust | Heat / dust |
 
-The `label` of an [event](#events) should ideally be a verb, and one word, such as "Bloom", "Glow", "Explode", "Pulse", "Step", "Pause" or "Advance".
+The `label` of an [event](#events) should ideally be one or two short words, like a verb such as "Bloom", "Glow", "Explode", "Pulse", "Step", "Pause" or "Advance". Or, if the event adds an element to the visualization, name the element, such as "Rays", "Rain" or "Flowers".
 
 ### Events
 
