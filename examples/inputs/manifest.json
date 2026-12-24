@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "example.inputs",
+  "version": "1.0.0",
+  "title": "Inputs",
+  "description": "A shape in front of a sky, with one input of each type.",
+  "authors": ["The authors of viz-spec"],
+  "license": "MIT",
+  "tags": ["example"],
+  "entry": "main.js",
+  "thumbnail": "thumbnail.webp",
+  "presetThumbnails": "presets.webp",
+  "shared": ["Shared/skies/dusk.webp"],
+  "inputs": [
+    { "name": "speed", "type": "float", "label": "Speed", "hint": "How fast the shape turns", "default": 1, "min": 0, "max": 4 },
+    { "name": "shape", "type": "long", "label": "Shape", "default": 0, "values": [0, 1], "labels": ["Ball", "Box"] },
+    { "name": "mirror", "type": "bool", "label": "Mirror the sky", "default": false },
+    { "name": "color", "type": "color", "label": "Color", "default": [1, 0.8, 0.3, 1] },
+    { "name": "center", "type": "point2D", "label": "Center", "default": [0, 0], "min": [-1, -1], "max": [1, 1] },
+    { "name": "burst", "type": "event", "label": "Burst" },
+    { "name": "sky", "type": "image", "label": "Sky", "default": "Shared/skies/dusk.webp", "choices": ["assets/sea.webp"] },
+    { "name": "words", "type": "text", "label": "Words", "default": "Hello" }
+  ],
+  "presets": [
+    { "name": "Dusk", "values": {} },
+    { "name": "Sea", "values": { "shape": 1, "mirror": true, "color": [0.9, 1, 1, 0.8], "center": [0.4, 0.1], "sky": "assets/sea.webp", "words": "Ahoy" } },
+    { "name": "Empty Sky", "values": { "sky": "/no-image", "words": "", "speed": 2 } }
+  ],
+  "defaultPreset": "Dusk"
+}

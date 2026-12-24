@@ -1,0 +1,7 @@
+# Line feeds everywhere, also on Windows: samples are compared byte for byte with what the tools make.
+* text=auto eol=lf
+
+*.viz binary
+*.zip binary
+*.webp binary
+*.png binary

@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "id": "example.bars",
+  "version": "1.0.0",
+  "title": "Bars",
+  "description": "The spectrum as bars. Plain JavaScript in a single file.",
+  "authors": ["The authors of viz-spec"],
+  "license": "MIT",
+  "tags": ["example"],
+  "entry": "main.js",
+  "thumbnail": "thumbnail.webp",
+  "inputs": [
+    { "name": "low", "type": "color", "label": "Bottom", "default": [0.1, 0.3, 0.9, 1] },
+    { "name": "high", "type": "color", "label": "Top", "default": [0.9, 0.2, 0.6, 1] }
+  ],
+  "presets": []
+}

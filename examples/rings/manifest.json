@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "example.rings",
+  "version": "1.0.0",
+  "title": "Rings",
+  "description": "Soft rings that drift outward and swell with the bass.",
+  "authors": ["The authors of viz-spec"],
+  "license": "MIT",
+  "tags": ["example"],
+  "entry": "main.js",
+  "thumbnail": "thumbnail.webp",
+  "inputs": [
+    { "name": "color", "type": "color", "label": "Color", "default": [0.2, 0.7, 1, 1] },
+    { "name": "speed", "type": "float", "label": "Speed", "hint": "How fast the rings move", "default": 0.3, "min": 0, "max": 1 },
+    { "name": "count", "type": "long", "label": "Rings", "default": 6, "values": [3, 6, 12], "labels": ["Few", "Some", "Many"] }
+  ],
+  "presets": [
+    { "name": "Blue", "values": {} },
+    { "name": "Slow Embers", "values": { "color": [1, 0.4, 0.1, 1], "speed": 0.1, "count": 12 } }
+  ],
+  "defaultPreset": "Blue"
+}

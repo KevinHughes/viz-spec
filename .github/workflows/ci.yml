@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Only the first plays visualizers. It has no graphics card, so the processor draws.
+          - os: ubuntu-24.04
+            browser: chrome
+            flags: --use-webgpu-adapter=swiftshader
+          - os: windows-2025
+          - os: macos-26
+    env:
+      VIZ_BROWSER_FLAGS: ${{ matrix.flags }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - if: matrix.browser
+        run: npx vitest run
+        env:
+          VIZ_BROWSER: ${{ matrix.browser }}
+      - if: ${{ !matrix.browser }}
+        run: npx vitest run --exclude tools/play.test.ts --exclude player/page.test.ts

@@ -1,0 +1,133 @@
+[
+  {
+    "file": "valid/minimal.viz",
+    "valid": true,
+    "why": "The least that a file needs, with code that no tool has changed."
+  },
+  {
+    "file": "valid/rings.viz",
+    "valid": true,
+    "why": "examples/rings: numbers and colors, with two presets."
+  },
+  {
+    "file": "valid/bars.viz",
+    "valid": true,
+    "why": "examples/bars: the spectrum, and no presets."
+  },
+  {
+    "file": "valid/inputs.viz",
+    "valid": true,
+    "why": "examples/inputs: every type of input, pictures of the presets, and its own copy of a shared file."
+  },
+  {
+    "file": "valid/shared.viz",
+    "valid": true,
+    "why": "The same, but its sky is in the Shared folder beside it."
+  },
+  {
+    "file": "valid/unknown-fields.viz",
+    "valid": true,
+    "why": "Fields that the format does not know are ignored."
+  },
+  {
+    "file": "valid/other-names.viz",
+    "valid": true,
+    "why": "Only manifest.json has a fixed name."
+  },
+  {
+    "file": "invalid/not-a-zip.viz",
+    "valid": false,
+    "why": "Not a zip file.",
+    "error": "not a valid zip file"
+  },
+  {
+    "file": "invalid/no-manifest.viz",
+    "valid": false,
+    "why": "There is no manifest.json.",
+    "error": "no file named manifest.json"
+  },
+  {
+    "file": "invalid/broken-manifest.viz",
+    "valid": false,
+    "why": "The manifest is not JSON.",
+    "error": "not valid JSON"
+  },
+  {
+    "file": "invalid/newer-format.viz",
+    "valid": false,
+    "why": "A format that does not exist yet.",
+    "error": "uses format 2"
+  },
+  {
+    "file": "invalid/no-title.viz",
+    "valid": false,
+    "why": "A required field is missing.",
+    "error": "title must be"
+  },
+  {
+    "file": "invalid/uppercase-id.viz",
+    "valid": false,
+    "why": "An id has only lowercase letters, digits, hyphens and dots.",
+    "error": "id must look like"
+  },
+  {
+    "file": "invalid/no-code.viz",
+    "valid": false,
+    "why": "The file that `entry` names is missing.",
+    "error": "no file named main.js"
+  },
+  {
+    "file": "invalid/no-thumbnail.viz",
+    "valid": false,
+    "why": "The file that `thumbnail` names is missing.",
+    "error": "no file named thumbnail.webp"
+  },
+  {
+    "file": "invalid/path-outside.viz",
+    "valid": false,
+    "why": "A path leaves the package.",
+    "error": "entry must be a relative path"
+  },
+  {
+    "file": "invalid/unknown-input-type.viz",
+    "valid": false,
+    "why": "A type of input that does not exist.",
+    "error": "unknown type \"melody\""
+  },
+  {
+    "file": "invalid/same-input-twice.viz",
+    "valid": false,
+    "why": "Two inputs have the same name.",
+    "error": "duplicate name"
+  },
+  {
+    "file": "invalid/default-too-high.viz",
+    "valid": false,
+    "why": "A default is above `max`.",
+    "error": "default must be within"
+  },
+  {
+    "file": "invalid/own-image.viz",
+    "valid": false,
+    "why": "A manifest cannot name an image that a person added.",
+    "error": "default must be a relative path"
+  },
+  {
+    "file": "invalid/preset-without-input.viz",
+    "valid": false,
+    "why": "A preset sets an input that does not exist.",
+    "error": "no input named \"speed\""
+  },
+  {
+    "file": "invalid/preset-of-wrong-type.viz",
+    "valid": false,
+    "why": "A value in a preset has the wrong type.",
+    "error": "invalid value for type float"
+  },
+  {
+    "file": "invalid/no-such-default-preset.viz",
+    "valid": false,
+    "why": "`defaultPreset` is not one of the presets.",
+    "error": "is not in presets"
+  }
+]

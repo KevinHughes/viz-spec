@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>viz player</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root { color-scheme: dark; --line: #333; --dim: #aaa; font: 14px/1.4 system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr 320px; background: #000; color: #eee; }
+      #stage { position: relative; min-width: 0; overflow: hidden; }
+      canvas[hidden] { display: none; }
+      canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #message { position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 10px 12px; background: #5b1520; border-radius: 6px; }
+      aside { overflow-y: auto; padding: 16px; background: #161616; border-left: 1px solid var(--line); }
+      h1 { margin: 0 0 2px; font-size: 18px; }
+      p { margin: 0 0 12px; color: var(--dim); }
+      .row { display: grid; gap: 4px; margin-bottom: 12px; }
+      .row > span { display: flex; justify-content: space-between; color: var(--dim); }
+      .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+      select, input[type='text'], input[type='range'] { width: 100%; }
+      select, input[type='text'], button { min-height: 30px; padding: 4px 8px; font: inherit; color: inherit; background: #242424; border: 1px solid #444; border-radius: 5px; }
+      :focus-visible { outline: 2px solid #6bb6ff; outline-offset: 1px; }
+      @media (max-width: 700px) { body { grid-template: 1fr 45vh / 1fr; } aside { border-left: 0; border-top: 1px solid var(--line); } }
+    </style>
+  </head>
+  <body>
+    <main id="stage"><div id="message" role="alert" hidden></div></main>
+    <aside>
+      <label class="row" id="choice" hidden><span>Visualizer</span><select id="visualizer"></select></label>
+      <h1 id="title"></h1>
+      <p id="credits"></p>
+      <label class="row"><span>Preset</span><select id="preset"></select></label>
+      <label class="row"><span>Sound</span><select id="sound">
+        <option value="beat">Built-in beat</option>
+        <option value="file">Sound file…</option>
+        <option value="microphone">Microphone</option>
+      </select></label>
+      <div class="buttons"><button id="reload">Load again</button><button id="full">Full screen</button></div>
+      <div id="inputs"></div>
+    </aside>
+    <script type="module" src="/page.js"></script>
+  </body>
+</html>

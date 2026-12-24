@@ -1,0 +1,30 @@
+{
+  "name": "viz-spec",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "The .viz format: one file for one WebGPU music visualizer. The specification, samples, and tools to read, check, test and run such files.",
+  "license": "MIT",
+  "repository": "github:KevinHughes/viz-spec",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "viz": "node tools/viz.ts",
+    "samples": "node tools/make-samples.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@webgpu/types": "^0.1.74",
+    "ajv": "^8.17.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
