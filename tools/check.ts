@@ -1,6 +1,7 @@
 // Checks a .viz file without running it: everything in SPEC.md that can be seen from the outside.
 import { build } from 'esbuild'
 import { openPackage } from '../format/package.ts'
+import { CATEGORIES } from '../format/validate.ts'
 import type { VizPackage } from '../format/package.ts'
 import { NO_IMAGE } from '../format/image-values.ts'
 import { canonicalPath, isPackagePath, sharedPath } from '../format/paths.ts'
@@ -20,7 +21,7 @@ export interface Report {
 
 const THUMBNAIL = { width: 480, height: 270 }
 const KNOWN_FIELDS = new Set([
-  'format', 'id', 'version', 'title', 'description', 'authors', 'license', 'source', 'tags', 'entry', 'thumbnail',
+  'format', 'id', 'version', 'title', 'description', 'authors', 'vendors', 'license', 'source', 'categories', 'tags', 'entry', 'thumbnail',
   'presetThumbnails', 'requires', 'inputs', 'presets', 'defaultPreset', 'shared', '$schema',
 ])
 
@@ -42,6 +43,10 @@ export async function checkPackage(bytes: Uint8Array, shared: Shared): Promise<R
     if (!KNOWN_FIELDS.has(field)) warnings.push(`The manifest has a field that the format doesn't know: ${field}`)
   }
   if (manifest.authors.length === 0) warnings.push('The manifest names no authors')
+  for (const category of manifest.categories ?? []) {
+    const usual = CATEGORIES.find((name) => stem(name) === stem(category))
+    if (usual !== undefined && usual !== category) warnings.push(`The category "${category}" is usually written "${usual}"`)
+  }
   if (manifest.license.toLowerCase() === 'unknown') warnings.push('The license is unknown, so nobody may be allowed to share the file')
 
   errors.push(...(await codeProblems(pkg.file(manifest.entry))))
@@ -50,6 +55,9 @@ export async function checkPackage(bytes: Uint8Array, shared: Shared): Promise<R
   await checkImages(pkg, shared, errors)
   return { errors, warnings, manifest }
 }
+
+/** The same for "Fractal" and "fractals". */
+const stem = (name: string) => name.trim().toLowerCase().replace(/s$/, '')
 
 /** Reads the code without running it. */
 async function codeProblems(code: Uint8Array): Promise<string[]> {

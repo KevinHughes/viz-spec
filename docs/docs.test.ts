@@ -2,7 +2,8 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
-import { validateManifest } from '../format/validate.ts'
+import schema from '../schema/manifest.schema.json' with { type: 'json' }
+import { CATEGORIES, validateManifest } from '../format/validate.ts'
 
 const project = join(import.meta.dirname, '..')
 const read = (...path: string[]) => readFile(join(project, ...path), 'utf8')
@@ -20,6 +21,12 @@ it('shows a valid manifest and valid inputs', async () => {
   const [manifest, inputs, preset, font] = blocks
   expect(validateManifest(manifest)).toMatchObject({ ok: true })
   expect(validateManifest({ ...manifest, inputs: [...inputs, font], presets: [preset], defaultPreset: undefined })).toMatchObject({ ok: true })
+})
+
+it('suggests the same categories everywhere', async () => {
+  const section = (await read('SPEC.md')).split('### Categories')[1].split('###')[0]
+  expect([...section.matchAll(/^\| `(.+?)` \|/gm)].map(([, name]) => name)).toEqual(CATEGORIES)
+  expect(schema.properties.categories.items.examples).toEqual(CATEGORIES)
 })
 
 it('has no links to files or headings that are gone', async () => {

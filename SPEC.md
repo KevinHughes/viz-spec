@@ -46,8 +46,10 @@ The media type is not registered. Use `application/zip`, or `application/octet-s
   "version": "1.0.0",
   "title": "Tunnel",
   "authors": ["Ada Example"],
+  "vendors": ["Old Demos"],
   "license": "MIT",
   "source": { "project": "Old Demos", "file": "tunnel.c", "url": "https://example.com/old-demos" },
+  "categories": ["tunnel", "fractals"],
   "entry": "main.js",
   "thumbnail": "thumbnail.webp",
   "presetThumbnails": "presets.webp",
@@ -74,7 +76,9 @@ The media type is not registered. Use `application/zip`, or `application/octet-s
 | `defaultPreset` | Optional | The name of the preset that it starts with. Without it, it starts with the defaults of the inputs. |
 | `description` | Optional | One or two sentences |
 | `source` | Optional | What it is based on: `project`, which is required here, and optional `file` and `url` |
-| `tags` | Optional | A list of words |
+| `vendors` | Optional | A list of the companies, products or groups that it comes from, such as `Morphyre`. The people who made it are in `authors`. |
+| `categories` | Optional | A list of the [kinds of visualizer](#categories) that it is, such as `tunnel`. The main one is first. |
+| `tags` | Optional | A list of any other words that describe it |
 | `presetThumbnails` | Optional | The path of the [pictures of the presets](#pictures-of-the-presets) |
 | `requires` | Optional | `features` is a list of [WebGPU features](https://www.w3.org/TR/webgpu/#feature-index), such as `"float32-filterable"`, that it can't run without |
 | `shared` | Optional | Every [shared file](#shared-files) that it uses |
@@ -130,6 +134,32 @@ A player must fit a new value to its input before the code sees it:
 - It moves a `float` or `point2D` between `min` and `max`, and takes the nearest of the `values` of a `long`.
 - It cuts off [text](#text) that is too long.
 - It ignores a value of the wrong type, and one that isn't among the `choices`. The `default` always counts as one of the `choices`.
+
+### Categories
+
+Categories are for menus and filters, so a visualizer should have only a few: usually one to three. Use these names where they fit, so that every player puts the same things together:
+
+| Category | |
+|---|---|
+| `fire` | Flames, embers and burning things |
+| `flight` | The view flies through a place or past things |
+| `fractals` | Shapes made of smaller copies of themselves |
+| `kaleidoscope` | Mirrored and repeated pictures |
+| `lines` | Lines, strands of light, and shapes drawn as wire |
+| `liquid` | Water, drops and whatever flows or melts together |
+| `organic` | Living things, or what looks alive |
+| `particles` | Swarms of points, sparks or stars |
+| `patterns` | Flat designs, plasma and fields of color |
+| `shapes` | Solid objects and figures |
+| `space` | Stars, planets and skies |
+| `spectrum` | Shows how loud each pitch is |
+| `text` | Words and signs |
+| `tunnel` | The inside of a tunnel or tube |
+| `waveform` | Shows the sound wave |
+
+Other names are allowed. Write them in lowercase, as people would read them.
+
+A player must accept any name. It should ignore upper and lower case when it compares categories or vendors.
 
 ### Presets
 

@@ -15,6 +15,12 @@ function isObject(value: unknown): value is Fields {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
+/** The categories that SPEC.md suggests. */
+export const CATEGORIES = [
+  'fire', 'flight', 'fractals', 'kaleidoscope', 'lines', 'liquid', 'organic', 'particles', 'patterns', 'shapes', 'space', 'spectrum',
+  'text', 'tunnel', 'waveform',
+]
+
 function isText(value: unknown): value is string {
   return typeof value === 'string' && value !== ''
 }
@@ -47,6 +53,8 @@ export function validateManifest(value: unknown): ValidationResult {
   check(value.presetThumbnails === undefined || isPackagePath(value.presetThumbnails), `presetThumbnails ${PATH_RULE}`)
   check(isTextList(value.authors), 'authors must be a list of names')
   check(value.description === undefined || typeof value.description === 'string', 'description must be text')
+  check(value.vendors === undefined || isTextList(value.vendors), 'vendors must be a list of names')
+  check(value.categories === undefined || isTextList(value.categories), 'categories must be a list of text')
   check(value.tags === undefined || isTextList(value.tags), 'tags must be a list of text')
 
   check(

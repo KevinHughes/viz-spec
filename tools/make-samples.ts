@@ -72,6 +72,7 @@ export async function makeSamples(): Promise<Map<string, Uint8Array>> {
   add('shared', apart.bytes, 'The same, but its sky is in the Shared folder beside it.')
   for (const [path, bytes] of apart.shared) files.set(`valid/${path}`, bytes)
   add('unknown-fields', simple({ mood: 'calm', inputs: [{ ...SPEED, unit: 'turns' }] }), 'Fields that the format does not know are ignored.')
+  add('categories', simple({ vendors: ['Sample Company', 'Other Company'], categories: ['patterns', 'slow colors'] }), 'Vendors and categories, one of them with a name of its own.')
   add('other-names', simple({ entry: 'code/start.js', thumbnail: 'pictures/small.webp' }, { 'main.js': undefined, 'thumbnail.webp': undefined, 'code/start.js': strToU8(CODE), 'pictures/small.webp': thumbnail }), 'Only manifest.json has a fixed name.')
 
   add('not-a-zip', strToU8('This is not a zip file.\n'), 'Not a zip file.', 'not a valid zip file')
@@ -79,6 +80,7 @@ export async function makeSamples(): Promise<Map<string, Uint8Array>> {
   add('broken-manifest', simple('{ "format": 1, '), 'The manifest is not JSON.', 'not valid JSON')
   add('newer-format', simple({ format: 2 }), 'A format that does not exist yet.', 'uses format 2')
   add('no-title', simple({ title: undefined }), 'A required field is missing.', 'title must be')
+  add('category-without-list', simple({ categories: 'tunnel' }), 'Even a single category is in a list.', 'categories must be a list')
   add('uppercase-id', simple({ id: 'Sample.Color' }), 'An id has only lowercase letters, digits, hyphens and dots.', 'id must look like')
   add('no-code', simple({}, { 'main.js': undefined }), 'The file that `entry` names is missing.', 'no file named main.js')
   add('no-thumbnail', simple({}, { 'thumbnail.webp': undefined }), 'The file that `thumbnail` names is missing.', 'no file named thumbnail.webp')

@@ -30,6 +30,11 @@
     "why": "Fields that the format does not know are ignored."
   },
   {
+    "file": "valid/categories.viz",
+    "valid": true,
+    "why": "Vendors and categories, one of them with a name of its own."
+  },
+  {
     "file": "valid/other-names.viz",
     "valid": true,
     "why": "Only manifest.json has a fixed name."
@@ -63,6 +68,12 @@
     "valid": false,
     "why": "A required field is missing.",
     "error": "title must be"
+  },
+  {
+    "file": "invalid/category-without-list.viz",
+    "valid": false,
+    "why": "Even a single category is in a list.",
+    "error": "categories must be a list"
   },
   {
     "file": "invalid/uppercase-id.viz",

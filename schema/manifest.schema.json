@@ -44,6 +44,14 @@
         "minLength": 1
       }
     },
+    "vendors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The companies, products or groups that it comes from."
+    },
     "license": {
       "type": "string",
       "minLength": 1,
@@ -66,6 +74,31 @@
         "url": {
           "type": "string"
         }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "description": "What kind of visualizer it is, the main one first. The examples are the usual names, but any is allowed.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "examples": [
+          "fire",
+          "flight",
+          "fractals",
+          "kaleidoscope",
+          "lines",
+          "liquid",
+          "organic",
+          "particles",
+          "patterns",
+          "shapes",
+          "space",
+          "spectrum",
+          "text",
+          "tunnel",
+          "waveform"
+        ]
       }
     },
     "tags": {

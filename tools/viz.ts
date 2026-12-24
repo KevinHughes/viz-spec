@@ -103,6 +103,8 @@ async function read(path: string, json = false): Promise<string> {
     `${manifest.title} ${manifest.version} (${manifest.id})`,
     ...(manifest.description ? [manifest.description] : []),
     `By ${manifest.authors.join(', ') || 'nobody named'}. License: ${manifest.license}${basedOn(manifest)}`,
+    ...(manifest.vendors?.length ? [`From ${manifest.vendors.join(', ')}`] : []),
+    ...(manifest.categories?.length ? [`Categories: ${manifest.categories.join(', ')}`] : []),
     ...section('Inputs', manifest.inputs.map(describeInput)),
     ...section('Presets', manifest.presets.map(({ name }) => (name === manifest.defaultPreset ? `${name} (default)` : name))),
     ...section('Shared files', manifest.shared ?? []),

@@ -46,10 +46,11 @@ it('refuses files with unsafe paths', async () => {
 })
 
 it('warns of what is probably a mistake', async () => {
-  const { errors, warnings } = await check({ authors: [], license: 'Unknown', presetsThumbnails: 'x', presetThumbnails: 'p.webp', presets: [{ name: 'A', values: {} }] }, { 'p.webp': thumbnail })
+  const { errors, warnings } = await check({ authors: [], categories: ['Fractal', 'tunnel', 'cats'], license: 'Unknown', presetsThumbnails: 'x', presetThumbnails: 'p.webp', presets: [{ name: 'A', values: {} }] }, { 'p.webp': thumbnail })
   expect(errors).toEqual([])
   expect(warnings).toEqual([
-    expect.stringContaining('presetsThumbnails'), expect.stringContaining('no authors'), expect.stringContaining('license'),
+    expect.stringContaining('presetsThumbnails'), expect.stringContaining('no authors'),
+    'The category "Fractal" is usually written "fractals"', expect.stringContaining('license'),
     expect.stringContaining('are 480x270, but 1 presets need 240x135'),
   ])
 })

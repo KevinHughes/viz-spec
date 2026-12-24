@@ -134,7 +134,7 @@ function switchTo(session: Session, params: Params) {
   session.send({ type: 'resize', ...size() })
   document.title = manifest.title
   find('title').textContent = manifest.title
-  find('credits').textContent = [manifest.authors.join(', '), manifest.license, manifest.version].filter(Boolean).join(' · ')
+  find('credits').textContent = [manifest.authors.join(', '), manifest.vendors?.join(', '), manifest.license, manifest.version].filter(Boolean).join(' · ')
   presets.replaceChildren(...(manifest.defaultPreset === undefined ? [new Option('Defaults', '')] : []), ...manifest.presets.map(({ name }) => new Option(name)))
   presets.value = manifest.presets.some(({ name }) => name === preset) ? preset! : (manifest.defaultPreset ?? '')
   showControls(manifest, params)
