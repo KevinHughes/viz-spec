@@ -48,7 +48,7 @@ The media type is not registered. Use `application/zip`, or `application/octet-s
   "authors": ["Ada Example"],
   "manufacturer": "Old Demos",
   "license": "MIT",
-  "source": { "project": "Old Demos", "file": "tunnel.c", "url": "https://example.com/old-demos" },
+  "source": { "project": "Old Demos", "file": "tunnel.js", "url": "https://example.com/old-demos" },
   "categories": ["tunnel", "fractals"],
   "entry": "main.js",
   "thumbnail": "thumbnail.webp",
@@ -75,7 +75,7 @@ The media type is not registered. Use `application/zip`, or `application/octet-s
 | `presets` | Required | A list of [presets](#presets). Can be empty |
 | `defaultPreset` | Optional | The name of the preset that it starts with. Without it, it starts with the defaults of the inputs. |
 | `description` | Optional | One or two sentences |
-| `source` | Optional | What it is based on: `project`, which is required here, and optional `file` and `url` |
+| `source` | Optional | The older work that it is based on, if any: `project`, which is required here, and optional `file` and `url`. A player doesn't use it to find the code, which is in `entry`. |
 | `manufacturer` | Optional | The company, product or group that it comes from, such as `Morphyre`. The people who made it are in `authors`. |
 | `categories` | Optional | A list of the [kinds of visualizer](#categories) that it is, such as `tunnel`. The main one is first. |
 | `tags` | Optional | A list of any other words that describe it |
