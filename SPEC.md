@@ -216,7 +216,7 @@ A player must open a file that names the image but doesn't hold it. The presets 
 
 ### Images
 
-The value of an `image` input is a path in the package, or of a [shared file](#shared-files). The code passes it to `ctx.texture`.
+The value of an `image` input is a path in the package, or of a [shared file](#shared-files). The image is a WebP, PNG or JPEG file. The code passes the path to `ctx.texture`.
 
 With `choices`, a player should offer those and the default. Without, it should offer every image that any `image` input of the visualizer uses, also in its presets.
 
@@ -225,7 +225,7 @@ There are two more values. Both start with a slash, so they can't be mistaken fo
 - **`/no-image`** means no image. `ctx.texture` and `ctx.bytes` must give a single pixel of transparent black for it, `bytes` as a PNG file, so most visualizers need nothing special. A default, a choice or a preset can have this value too.
 - **`/own-image/<id>`** is an image that a person added to their player. The `<id>` is the SHA-256 of the file, as 64 lowercase hexadecimal digits. A manifest must not name one.
 
-A player should let people choose both for any `image` input, whatever its `choices` are. An image of a person's own is a PNG or JPEG of any shape, from 1 to 4096 pixels on a side, and it may be transparent. If it is gone, `ctx.texture` and `ctx.bytes` give the image of the preset, or the default, and the value in `params` stays.
+A player should let people choose both for any `image` input, whatever its `choices` are. An image of a person's own is a WebP, PNG or JPEG of any shape, from 1 to 4096 pixels on a side, and it may be transparent. If it is gone, `ctx.texture` and `ctx.bytes` give the image of the preset, or the default, and the value in `params` stays.
 
 For authors, this means:
 

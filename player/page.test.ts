@@ -100,16 +100,21 @@ describe.skipIf(!hasBrowser)('the player', () => {
   })
 
   it("shows a person's own image, and says when it can't be read", async () => {
-    const add = async (buffer: Buffer) => {
+    const add = async (buffer: Buffer, type = 'png') => {
       const chooser = page.waitForEvent('filechooser')
       await page.locator('#inputs select').last().selectOption('own')
-      await (await chooser).setFiles({ name: 'mine.png', mimeType: 'image/png', buffer })
+      await (await chooser).setFiles({ name: `mine.${type}`, mimeType: `image/${type}`, buffer })
     }
     const before = await color()
     const { default: sharp } = await import('sharp')
     await add(await sharp({ create: { width: 40, height: 40, channels: 3, background: '#0f0' } }).png().toBuffer())
     await expect.poll(color).not.toBe(before)
     expect(await message().isHidden()).toBe(true)
+    const green = await color()
+    await add(await sharp({ create: { width: 40, height: 40, channels: 3, background: '#f0f' } }).webp().toBuffer(), 'webp')
+    await expect.poll(color).not.toBe(green)
+    expect(await message().isHidden()).toBe(true)
+    expect(await page.locator('#inputs select').last().locator('option:checked').textContent()).toBe('mine.webp')
     await add(Buffer.from('not an image'))
     await expect.poll(() => message().textContent()).toContain("isn't an image that can be read")
     // The one from before stays.

@@ -226,7 +226,7 @@ function control(manifest: Manifest, input: Input, value: ParamValue): HTMLEleme
       const options = offeredImages(manifest, input).map((path): [string, string] => [path, path])
       const list = select([...options, ['No image', NO_IMAGE], ['Your own…', 'own']], chosen, async (value) => {
         if (value === 'own') {
-          const file = await pickFile('image/png,image/jpeg')
+          const file = await pickFile('image/webp,image/png,image/jpeg')
           const path = file && (await addImage(file).catch((error: Error) => show(`${file.name}: ${error.message}`)))
           if (!path) return void (list.value = chosen)
           list.add(new Option(file.name, path), 0)
